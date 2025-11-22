@@ -9,65 +9,60 @@
  　　　　 |.从"　　_　　 ,,,, / |./ 　 |      Add Live2D widget in your website.
  　　　　 ﾚ'| i＞.､,,__　_,.イ / 　.i 　|
  　　　　　 ﾚ'| | / k_７_/ﾚ'ヽ,　ﾊ.　|       Thanks:
- 　　　　　　 | |/i 〈|/　 i　,.ﾍ |　i　|    fghrsh / https://www.fghrsh.net/post/123.html
- 　　　　　　.|/ /　ｉ： 　 ﾍ!　　＼　|       journey-ad / https://github.com/journey-ad/live2d_src
- 　　　 　 　 kヽ>､ﾊ 　 _,.ﾍ､ 　 /､!         xiazeyu / https://github.com/xiazeyu/live2d-widget.js
- 　　　　　　 !'〈//｀Ｔ´', ＼ ｀'7'ｰr'      Cubism Web Framework & All model authors.
+ 　　　　　　 | |/i 〈|/　 i　,.ﾍ |　i　|    https://github.com/Konata09/
  　　　　　　 ﾚ'ヽL__|___i,___,ンﾚ|ノ
  　　　　　 　　　ﾄ-,/　|___./
  　　　　　 　　　'ｰ'　　!_,.
  ****************************************************************************************************/
 const live2d_settings = {
-    // 基本设置
-    'modelUrl': 'model',                        // 存放模型的文件夹路径，末尾不需要斜杠
-    'tipsMessage': 'waifu-tips.json',           // 看板娘提示消息文件的路径，可以留空不加载
-    // 模型设置
-    'modelName': 'paimon',                      // 默认加载的模型名称，仅在无本地记录的情况下有效
-    'modelStorage': true,                       // 记忆模型，下次打开页面会加载上次选择的模型
-    'modelRandMode': false,                     // 随机切换模型
-    'preLoadMotion': false,                      // 是否预载动作数据，只对 model3 模型有效，不预载可以提高 model3 模型的加载速度，但可能导致首次触发动作时卡顿
-    'tryWebp': true,                            // 如果浏览器支持 WebP 格式，将优先加载 WebP 格式的贴图，例如默认贴图文件为 klee.8192/texture_00.png，
-                                                // 启用后将优先加载 klee.8192/texture_00.png.webp，文件不存在会自动 fallback
-    // 工具栏设置
-    'showToolMenu': false,                       // 显示 工具栏
-    'canCloseLive2d': true,                     // 显示 关闭看板娘 按钮
-    'canSwitchModel': true,                     // 显示 模型切换 按钮
-    'canSwitchHitokoto': false,                 // 显示 一言切换 按钮 (DISABLED)
-    'canTakeScreenshot': true,                  // 显示 看板娘截图 按钮
-    'canTurnToHomePage': true,                  // 显示 返回首页 按钮
-    'canTurnToAboutPage': true,                 // 显示 跳转关于页 按钮
-    'showVolumeBtn': false,                     // 显示 音量控制 按钮，仅作显示，相关逻辑需自己实现
-    // 提示消息设置
-    'showHitokoto': false,                      // 空闲时显示一言 (DISABLED - removed external API call)
-    'hitokotoAPI': '',                          // 一言 API，可选 'hitokoto.cn'(默认), 'lwl12.com', 'jinrishici.com'(古诗词), 'fghrsh.net'
-    'showWelcomeMessage': true,                 // 显示进入页面欢迎词
-    'showCopyMessage': true,                    // 显示复制内容提示，默认只对 '#articleContent' 元素内的复制进行监视，如果你的文章内容不在这个标签下，可以在下方搜索并修改
-    'showF12OpenMsg': true,                     // 显示控制台打开提示
-    //看板娘样式设置
-    'live2dHeight': 680,                        // 看板娘高度，不需要单位
-    'live2dWidth': 500,                         // 看板娘宽度，不需要单位
-    'waifuMinWidth': 'disable',                 // 页面小于宽度小于指定数值时隐藏看板娘，例如 'disable'(禁用)，推荐 '1040px'
-    'waifuEdgeSide': 'right:0',                 // 看板娘贴边方向，例如 'left:0'(靠左 0px)，'right:30'(靠右 30px)，可以被下面的模型设置覆盖
-    // 其他杂项设置
-    'debug': true,                              // 全局 DEBUG 设置
-    'debugMousemove': false,                    // 在控制台打印指针移动坐标，仅在 debug 为 true 时可用
-    'logMessageToConsole': true,                // 在控制台打印看板娘提示消息
-    'l2dVersion': '2.0.0',                      // 当前版本
-    'homePageUrl': 'https://rivens.bronya.moe/',  // 主页地址，可选 'auto'(自动), '{URL 网址}'
-    'aboutPageUrl': 'https://github.com/Konata09/Live2dOnWeb/', // 关于页地址, '{URL 网址}'
-    'screenshotCaptureName': 'bronyaMoe.png',   // 看板娘截图文件名，例如 'live2d.png'
+    // Basic settings
+    'modelUrl': 'model',                        // Folder path for storing models, no trailing slash needed
+    'tipsMessage': 'waifu-tips-en.json',        // Path to tip message file, can be left empty to skip loading
+    // Model settings
+    'modelName': 'paimon',                      // Default model name to load, only effective when no local record exists
+    'modelStorage': true,                       // Remember model selection, will load last selected model on next page visit
+    'modelRandMode': false,                     // Random model switching
+    'preLoadMotion': false,                      // Whether to preload motion data, only for model3, disabling improves load speed but may cause lag on first action trigger
+    'tryWebp': true,                            // If browser supports WebP format, will load WebP textures first, e.g. klee.8192/texture_00.png will try klee.8192/texture_00.png.webp first,
+                                                // automatically falls back to original if WebP file doesn't exist
+    // Toolbar settings
+    'showToolMenu': false,                       // Show toolbar
+    'canCloseLive2d': true,                     // Show close button
+    'canSwitchModel': true,                     // Show model switch button
+    'canSwitchHitokoto': false,                 // Show hitokoto switch button (DISABLED)
+    'canTakeScreenshot': true,                  // Show screenshot button
+    'canTurnToHomePage': true,                  // Show homepage button
+    'canTurnToAboutPage': true,                 // Show about page button
+    'showVolumeBtn': false,                     // Show volume control button, display only, logic needs custom implementation
+    // Tip message settings
+    'showHitokoto': false,                      // Show hitokoto when idle (DISABLED - removed external API call)
+    'hitokotoAPI': '',                          // Hitokoto API, options: 'hitokoto.cn'(default), 'lwl12.com', 'jinrishici.com'(poetry), 'fghrsh.net'
+    'showWelcomeMessage': true,                 // Show welcome message on page entry
+    'showCopyMessage': true,                    // Show copy message notification, monitors '#articleContent' by default, modify below if your content is in different element
+    'showF12OpenMsg': true,                     // Show console open notification
+    // Widget style settings
+    'live2dHeight': 680,                        // Widget height, no unit needed
+    'live2dWidth': 500,                         // Widget width, no unit needed
+    'waifuMinWidth': 'disable',                 // Hide widget when page width is below specified value, e.g. 'disable'(disabled), recommended '1040px'
+    'waifuEdgeSide': 'right:0',                 // Widget edge position, e.g. 'left:0'(0px from left), 'right:30'(30px from right), can be overridden by model settings below
+    // Other miscellaneous settings
+    'debug': true,                              // Global DEBUG setting
+    'debugMousemove': false,                    // Print mouse movement coordinates to console, only works when debug is true
+    'logMessageToConsole': true,                // Print widget tip messages to console
+    'l2dVersion': '2.0.0',                      // Current version
+    'screenshotCaptureName': 'bronyaMoe.png',   // Screenshot filename, e.g. 'live2d.png'
 }
-// 模型列表
+// Model list
 const live2d_models = [
     {
-        name: 'paimon',                                     // 模型名称要与文件夹名相同
-        message: 'SDK4 Emergency Food bilibili@根瘤菌rkzj',  // 切换时的提示信息
-        version: 3,                                         // 模型版本，model3.json 结尾的都填3，model.json 结尾的填2
-        // position: 'left'                                 // 此模型的显示位置，会覆盖上面的全局设置，只对此模型生效
+        name: 'paimon',                                     // Model name must match folder name
+        message: 'SDK4 Emergency Food bilibili@GenLiuJunrkzj',  // Message shown when switching to this model
+        version: 3,                                         // Model version, 3 for model3.json, 2 for model.json
+        // position: 'left'                                 // Display position for this model, overrides global setting, only applies to this model
     },
     {
         name: 'miku',
-        message: 'SDK2.1 official sample 初音ミク <a href="https://www.live2d.com/eula/live2d-free-material-license-agreement_en.html">LICENSE</a>',
+        message: 'SDK2.1 official sample Hatsune Miku <a href="https://www.live2d.com/eula/live2d-free-material-license-agreement_en.html">LICENSE</a>',
         version: 2
     },
     {
@@ -77,7 +72,7 @@ const live2d_models = [
     },
     {
         name: 'houmuya',
-        message: 'SDK3 bronya bilibili@呦克里斯汀娜呦',
+        message: 'SDK3 bronya bilibili@YoChristinaYo',
         version: 3
     },
     {
@@ -87,7 +82,7 @@ const live2d_models = [
     },
 ]
 /****************************************************************************************************/
-// SessionStorage LocalStorage 操作
+// SessionStorage LocalStorage operations
 const setSS = (k, v) => {
     try {
         sessionStorage.setItem(k, v);
@@ -236,7 +231,7 @@ function initModel() {
         waifu.classList.remove('hide');
     }
     /* console welcome message */
-    console.log("\u304f__,.\u30d8\u30fd.\u3000\u3000\u3000\u3000/\u3000,\u30fc\uff64 \u3009\n\u3000\u3000\u3000\u3000\u3000\uff3c ', !-\u2500\u2010-i\u3000/\u3000/\u00b4\n\u3000\u3000\u3000 \u3000 \uff0f\uff40\uff70'\u3000\u3000\u3000 L/\uff0f\uff40\u30fd\uff64\n\u3000\u3000 \u3000 /\u3000 \uff0f,\u3000 /|\u3000 ,\u3000 ,\u3000\u3000\u3000 ',\n\u3000\u3000\u3000\uff72 \u3000/ /-\u2010/\u3000\uff49\u3000L_ \uff8a \u30fd!\u3000 i\n\u3000\u3000\u3000 \uff9a \uff8d 7\uff72\uff40\uff84\u3000 \uff9a'\uff67-\uff84\uff64!\u30cf|\u3000 |\n\u3000\u3000\u3000\u3000 !,/7 '0'\u3000\u3000 \u00b40i\u30bd| \u3000 |\u3000\u3000\u3000\n\u3000\u3000\u3000\u3000 |.\u4ece\"\u3000\u3000_\u3000\u3000 ,,,, / |./ \u3000 |\n\u3000\u3000\u3000\u3000 \uff9a'| i\uff1e.\uff64,,__\u3000_,.\u30a4 / \u3000.i \u3000|\n\u3000\u3000\u3000\u3000\u3000 \uff9a'| | / k_\uff17_/\uff9a'\u30fd,\u3000\uff8a.\u3000|\n\u3000\u3000\u3000\u3000\u3000\u3000 | |/i \u3008|/\u3000 i\u3000,.\uff8d |\u3000i\u3000|\n\u3000\u3000\u3000\u3000\u3000\u3000.|/ /\u3000\uff49\uff1a \u3000 \uff8d!\u3000\u3000\uff3c\u3000|\n\u3000\u3000\u3000 \u3000 \u3000 k\u30fd>\uff64\uff8a \u3000 _,.\uff8d\uff64 \u3000 /\uff64!\n\u3000\u3000\u3000\u3000\u3000\u3000 !'\u3008//\uff40\uff34\u00b4', \uff3c \uff40'7'\uff70r'\n\u3000\u3000\u3000\u3000\u3000\u3000 \uff9a'\u30fdL__|___i,___,\u30f3\uff9a|\u30ce\n\u3000\u3000\u3000\u3000\u3000 \u3000\u3000\u3000\uff84-,/\u3000|___./\n\u3000\u3000\u3000\u3000\u3000 \u3000\u3000\u3000'\uff70'\u3000\u3000!_,.:\nLive2D \u770b\u677f\u5a18 v" + live2d_settings.l2dVersion + " / Konata");
+    console.log("\u304f__,.\u30d8\u30fd.\u3000\u3000\u3000\u3000/\u3000,\u30fc\uff64 \u3009\n\u3000\u3000\u3000\u3000\u3000\uff3c ', !-\u2500\u2010-i\u3000/\u3000/\u00b4\n\u3000\u3000\u3000 \u3000 \uff0f\uff40\uff70'\u3000\u3000\u3000 L/\uff0f\uff40\u30fd\uff64\n\u3000\u3000 \u3000 /\u3000 \uff0f,\u3000 /|\u3000 ,\u3000 ,\u3000\u3000\u3000 ',\n\u3000\u3000\u3000\uff72 \u3000/ /-\u2010/\u3000\uff49\u3000L_ \uff8a \u30fd!\u3000 i\n\u3000\u3000\u3000 \uff9a \uff8d 7\uff72\uff40\uff84\u3000 \uff9a'\uff67-\uff84\uff64!\u30cf|\u3000 |\n\u3000\u3000\u3000\u3000 !,/7 '0'\u3000\u3000 \u00b40i\u30bd| \u3000 |\u3000\u3000\u3000\n\u3000\u3000\u3000\u3000 |.\u4ece\"\u3000\u3000_\u3000\u3000 ,,,, / |./ \u3000 |\n\u3000\u3000\u3000\u3000 \uff9a'| i\uff1e.\uff64,,__\u3000_,.\u30a4 / \u3000.i \u3000|\n\u3000\u3000\u3000\u3000\u3000 \uff9a'| | / k_\uff17_/\uff9a'\u30fd,\u3000\uff8a.\u3000|\n\u3000\u3000\u3000\u3000\u3000\u3000 | |/i \u3008|/\u3000 i\u3000,.\uff8d |\u3000i\u3000|\n\u3000\u3000\u3000\u3000\u3000\u3000.|/ /\u3000\uff49\uff1a \u3000 \uff8d!\u3000\u3000\uff3c\u3000|\n\u3000\u3000\u3000 \u3000 \u3000 k\u30fd>\uff64\uff8a \u3000 _,.\uff8d\uff64 \u3000 /\uff64!\n\u3000\u3000\u3000\u3000\u3000\u3000 !'\u3008//\uff40\uff34\u00b4', \uff3c \uff40'7'\uff70r'\n\u3000\u3000\u3000\u3000\u3000\u3000 \uff9a'\u30fdL__|___i,___,\u30f3\uff9a|\u30ce\n\u3000\u3000\u3000\u3000\u3000 \u3000\u3000\u3000\uff84-,/\u3000|___./\n\u3000\u3000\u3000\u3000\u3000 \u3000\u3000\u3000'\uff70'\u3000\u3000!_,.:\nLive2D Widget v" + live2d_settings.l2dVersion + " / Konata");
 
     $$(`#${live2dId2}`).setAttribute('height', live2d_settings.live2dHeight);
     $$(`#${live2dId2}`).setAttribute('width', live2d_settings.live2dWidth);
@@ -320,9 +315,9 @@ function loadModel(modelName, perfStart) {
         setLS('modelName', modelName);
     else
         setSS('modelName', modelName);
-    live2d_settings.debug && console.log(`[WaifuTips] 加载模型 ${modelName}`);
+    live2d_settings.debug && console.log(`[WaifuTips] Loading model ${modelName}`);
     let modelVersion = 2;
-    // 在配置中找到要加载模型的版本
+    // Find the version of the model to load in the configuration
     for (let model of live2d_models) {
         if (model.name === modelName) {
             modelVersion = model.version;
@@ -330,7 +325,7 @@ function loadModel(modelName, perfStart) {
             break;
         }
     }
-    // 如果要加载的模型版本不同，先释放之前的SDK并隐藏canvas
+    // If the model version to load is different, release the previous SDK and hide the canvas
     if (window.live2dCurrentVersion !== modelVersion) {
         if (window.live2dCurrentVersion === 2) {
             window.live2dv2.release();
@@ -340,7 +335,7 @@ function loadModel(modelName, perfStart) {
             $$(`#${live2dId4}`).style.display = 'none';
         }
     }
-    // 根据模型版本选择不同的SDK加载
+    // Select different SDK to load based on model version
     const sdkLoadStart = performance.now();
     if (modelVersion === 2) {
         $$(`#${live2dId2}`).style.display = 'block';
@@ -362,7 +357,7 @@ function loadModel(modelName, perfStart) {
     window.live2dCurrentVersion = modelVersion;
 }
 
-// 读取记忆的模型
+// Read remembered model
 function modelStorageGetItem(key) {
     return live2d_settings.modelStorage ? getLS(key) : getSS(key);
 }
@@ -497,7 +492,7 @@ function loadTipsMessage(result) {
             else elseActed();
         }, 1000);
     }
-    /* 检测用户活动状态，并在空闲时显示一言 */
+    /* Detect user activity and show Hitokoto on idle */
     const addHitokotoListener = () => {
         document.addEventListener('mousemove', () => (getActed = true))
         document.addEventListener('keydown', () => (getActed = true))
@@ -607,11 +602,11 @@ const addStyle = (() => {
 
 const blobDownload = (blob) => {
     if (typeof blob == 'object' && blob instanceof Blob) {
-        blob = URL.createObjectURL(blob); // 创建blob地址
+        blob = URL.createObjectURL(blob); // Create blob URL
     }
     const aLink = document.createElement('a');
     aLink.href = blob;
-    aLink.download = live2d_settings.screenshotCaptureName || 'live2d.png'; // HTML5新增的属性，指定保存文件名，可以不要后缀，注意，file:///模式下不会生效
+    aLink.download = live2d_settings.screenshotCaptureName || 'live2d.png'; // HTML5 attribute to specify save filename (without extension); note: won't work in file:/// mode
     let event;
     if (window.MouseEvent) event = new MouseEvent('click');
     else {

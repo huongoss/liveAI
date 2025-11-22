@@ -127,7 +127,7 @@ LAppLive2DManagerV2.prototype.tapEvent = function (x, y) {
         'shake': LAppDefineV2.MOTION_GROUP_SHAKE,
     }
 
-    // 点击面部切换表情
+    // Click face to switch expression
     for (let i = 0; i < this.models.length; i++) {
             if (this.models[i].hitTest(hitTestArea['face'], x, y)) {
                 LAppDefineV2.DEBUG_LOG && console.log(`[Live2Dv2] Tap face.`);

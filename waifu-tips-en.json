@@ -1,0 +1,195 @@
+{
+    "waifu": {
+        "console_open_msg": ["Haha, you opened the console. Want to see my secrets?"],
+        "copy_message": ["What are you copying? Remember to credit the source when reposting!"],
+        "screenshot_message": ["How does it look? Cute, right?"],
+        "hidden_message": ["Captain supply guaranteed, Captain instance zero drops"],
+        "load_rand_textures": ["I don't have other outfits yet", "Do you like my new outfit?"],
+        "hour_tips": {
+            "t5-7": ["Good morning! The early bird catches the worm. A beautiful day is beginning!"],
+            "t7-11": ["Good morning! Hope your work is going well. Don't sit too long, get up and move around!"],
+            "t11-14": ["It's noon! You've worked all morning, time for lunch!"],
+            "t14-17": ["Easy to get sleepy in the afternoon. Have you completed your exercise goals today?"],
+            "t17-19": ["It's evening! The sunset outside is beautiful. Nothing beats a beautiful sunset~"],
+            "t19-21": ["Good evening! How was your day?"],
+            "t21-23": ["It's getting late, time to rest. Good night~"],
+            "t23-5": ["You're a night owl! Still up this late, will you be able to wake up tomorrow?"],
+            "default": ["Hey~ Come play with me!"]
+        },
+        "referrer_message": {
+            "localhost": ["Welcome to reading <span style=\"color:DarkBlue;\">『", "』</span>", " - "],
+            "baidu": ["Hello! Friend from Baidu Search<br>Did you find me by searching <span style=\"color:DarkBlue;\">", "</span>?"],
+            "so": ["Hello! Friend from 360 Search<br>Did you find me by searching <span style=\"color:DarkBlue;\">", "</span>?"],
+            "google": ["Hello! Friend from Google Search<br>Welcome to reading <span style=\"color:DarkBlue;\">『", "』</span>", " - "],
+            "default": ["Hello! Friend from <span style=\"color:DarkBlue;\">", "</span>"],
+            "none": ["Welcome to reading <span style=\"color:DarkBlue;\">『", "』</span>", " - "]
+        },
+        "referrer_hostname": {
+            "note6.konata.tech": ["You just can't stay away from me, can you? ^_^"],
+            "note.konata.tech": ["You just can't stay away from me, can you? ^_^"]
+        },
+        "model_message": {},
+        "hitokoto_api_message": {
+            "lwl12.com": ["This quote is from <span style=\"color:DarkBlue;\">『{source}』</span>", ", submitted by <span style=\"color:DarkBlue;\">{creator}</span>", "."],
+            "fghrsh.net": ["This quote is from <span style=\"color:DarkBlue;\">『{source}』</span>, collected by <span style=\"color:DarkBlue;\">FGHRSH</span> on {date}!"],
+            "jinrishici.com": ["This verse is from <span style=\"color:DarkBlue;\">《{title}》</span>, created by {dynasty} poet {author}!"],
+            "hitokoto.cn": [
+                "This quote is from <span style=\"color:DarkBlue;\">『{source}』</span>, submitted by <span style=\"color:DarkBlue;\">{creator}</span> on hitokoto.cn."
+            ]
+        }
+    },
+    "mouseover": [
+        {
+            "selector": ".container a[href^=\"http\"]",
+            "text": ["Want to check out <span style=\"color:DarkBlue;\">{text}</span>?"]
+        }, {
+            "selector": ".waifu-tool>.icon-home",
+            "text": ["Click here to go to the homepage~"]
+        }, {
+            "selector": ".waifu-tool>.icon-message",
+            "text": ["One word at a time, one smile at a time."]
+        }, {
+            "selector": ".waifu-tool>.icon-next",
+            "text": ["Hmm... want to switch the widget character?"]
+        }, {
+            "selector": ".waifu-tool>.icon-camera",
+            "text": ["Want to take a commemorative photo?"]
+        }, {
+            "selector": ".waifu-tool>.icon-about",
+            "text": ["Here's information about me"]
+        }, {
+            "selector": ".waifu-tool>.icon-cross",
+            "text": ["Captain supply guaranteed, Captain instance zero drops"]
+        }, {
+            "selector": ".waifu-tool>.icon-volumeup",
+            "text": ["Can't hear the music clearly?"]
+        }, {
+            "selector": ".waifu-tool>.icon-volumedown",
+            "text": ["Is the music too loud?"]
+        }, {
+            "selector": "#floating-toc-btn",
+            "text": ["Having trouble scrolling? Click to show the table of contents for this article"]
+        }, {
+            "selector": "#searchIcon",
+            "text": ["Can't find what you're looking for? Try searching"]
+        }, {
+            "selector": "#backTop",
+            "text": ["Let's go back to the top"]
+        }, {
+            "selector": ".mute",
+            "text": ["Click here to mute"]
+        }, {
+            "selector": "a[href^=\"/\"]>.fa-angle-left",
+            "text": ["Let's check out the previous page"]
+        }, {
+            "selector": "a[href^=\"/page/\"]>.fa-angle-right",
+            "text": ["Let's check out the next page"]
+        }, {
+            "selector": "#comment",
+            "text": ["Want to leave a comment?"]
+        }, {
+            "selector": "#comment",
+            "text": ["Take care of your eyes at night"]
+        }, {
+            "selector": "#comment",
+            "text": ["Scan with your phone to continue reading, very convenient"]
+        }, {
+            "selector": "#comment",
+            "text": ["What do you want to say?"]
+        }, {
+            "selector": "#comment",
+            "text": ["What should I call you?"]
+        }, {
+            "selector": "#comment",
+            "text": ["Leave your email, or you'll be an avatar-less person"]
+        }, {
+            "selector": "#comment",
+            "text": ["Where is your home? I'd like to visit"]
+        }, {
+            "selector": "#comment",
+            "text": ["Fill it in seriously, spam comments are prohibited"]
+        }, {
+            "selector": "#comment",
+            "text": ["Want to insert an emoji?"]
+        }, {
+            "selector": "#comment",
+            "text": ["Ready to submit? First-time comments need approval, please be patient~"]
+        }, {
+            "selector": "#comment",
+            "text": ["Click on images to enlarge them"]
+        }, {
+            "selector": "#comment",
+            "text": ["This is the menu"]
+        }, {
+            "selector": "#comment",
+            "text": ["You can adjust the <span style=\"color:DarkBlue;\">playback progress</span> here"]
+        }, {
+            "selector": "#comment",
+            "text": ["You can adjust the <span style=\"color:DarkBlue;\">volume</span> here"]
+        }, {
+            "selector": "#comment",
+            "text": ["What's in the <span style=\"color:DarkBlue;\">playlist</span>?"]
+        }, {
+            "selector": "#comment",
+            "text": ["With <span style=\"color:DarkBlue;\">lyrics</span>, we can sing along"]
+        }, {
+            "selector": "#live2d2,#live2d4",
+            "text": [
+                "Hey! Are you asking for trouble?", "Ouch! Don't bother me!", "Hey! Go away!", "So annoying! Take your hands off!", "Hey! I can bite!", "Eh? Want to get punched?", "What are you doing? Hmph!", "So shameless! Does this feel good?", "Captain's hand is not following orders again?",
+                "No, no! You can't do that there!", "Haha, stop, that tickles!", "Sigh, don't think I don't know what you're thinking...", "Eh? Really, you... whatever"
+            ]
+        }
+    ],
+    "click": [
+        {
+            "selector": "#live2d2,#live2d4",
+            "text": [
+                "Unknown object detected, radar scanning at full power", "Potential threat detected, entering alert mode", "Reloaded Bunny 19C, core body detected unauthorized intrusion", "Reloaded Bunny 19C, Fire!", "Oh no, the enemy found Reloaded Bunny's defense blind spot", "Hmm? Another dangerous one detected", "Full domain detection activated",
+                "Dangerous one, don't come near me", "This is Bronya's neural center, no touching allowed", "Malicious behavior detected, favorability index decreased", "Captain, don't think that without Reloaded Bunny, Bronya has no other means of attack", "Central computer root access obtained, about to broadcast Captain's behavior to the entire ship",
+                "Bronya cannot parse Captain's behavior", "Defense strengthened in this area, Bronya won't give the enemy a second chance", "Bronya received unknown action instructions", "HP3074 file shows that head patting represents comfort, encouragement, or affection,<br>so what does Captain want to express?",
+                "Abnormal neural waveform detected, seems to... represent an unknown emotional change", "Captain, what should Bronya do now?", "Captain, Bronya detected body temperature rising", "Captain's temperature is 36.8°C, 0.1°C above standard, within normal range", "Defense system has identified Captain as friendly, Captain will not be attacked",
+                "Mom, why is Bronya thinking of Mom?", "Captain, Bronya doesn't know what expression to use right now", "Captain, for unknown reasons, Bronya's body temperature is rising", "Captain, if this continues, Bronya's neural center will malfunction", "Seems like Reloaded Bunny 19C likes Captain too",
+                "Bronya's defense mechanism will be permanently disabled for Captain~", "Captain, do you want Bronya to remove the leg armor?"
+            ]
+        }
+    ],
+    "seasons": [
+        {
+            "date": "01/01",
+            "text": ["It's <span style=\"color:DarkBlue;\">New Year's Day</span>, a new year has begun, this is {year}~"]
+        }, {
+            "date": "02/14",
+            "text": ["Another year's <span style=\"color:DarkBlue;\">Valentine's Day</span>, did you find someone in {year}~"]
+        }, {
+            "date": "03/08",
+            "text": ["Today is <span style=\"color:DarkBlue;\">Women's Day</span>!"]
+        }, {
+            "date": "03/12",
+            "text": ["Today is <span style=\"color:DarkBlue;\">Arbor Day</span>, protect the environment"]
+        }, {
+            "date": "04/01",
+            "text": ["I'll tell you a secret~ <span style=\"background-color:#34495e;\">Today is April Fools' Day, don't get fooled~</span>"]
+        }, {
+            "date": "05/01",
+            "text": ["Today is <span style=\"color:DarkBlue;\">Labor Day</span>, have you planned your holiday yet~"]
+        }, {
+            "date": "06/01",
+            "text": ["It's <span style=\"color:DarkBlue;\">Children's Day</span>, happy times are always short, wouldn't it be great to never grow up..."]
+        }, {
+            "date": "09/03",
+            "text": ["<span style=\"color:DarkBlue;\">Victory Day of Chinese People's War of Resistance Against Japanese Aggression</span>, remember history, honor martyrs, cherish peace, create the future."]
+        }, {
+            "date": "09/10",
+            "text": ["<span style=\"color:DarkBlue;\">Teachers' Day</span>, remember to greet your teachers at school~"]
+        }, {
+            "date": "10/01",
+            "text": ["<span style=\"color:DarkBlue;\">National Day</span>, the People's Republic of China has been established for 71 years"]
+        }, {
+            "date": "11/05-11/12",
+            "text": ["Who are you spending <span style=\"color:DarkBlue;\">Double 11</span> with this year~"]
+        }, {
+            "date": "12/20-12/31",
+            "text": ["These days are <span style=\"color:DarkBlue;\">Christmas</span>, the master must be shopping again~"]
+        }
+    ]
+}

@@ -95,25 +95,25 @@ export class LAppDelegate {
         } else {
             // Mouse related callback function registration
             canvas.onmousedown = onClickBegan;
-            window.onmousemove = onMouseMoved; // 监听在 window 上，可以监听整个窗口内的指针
-            window.onmouseout = onMouseLeave; // 指针移出窗口时
+            window.onmousemove = onMouseMoved; // Listen on window to track pointer throughout the entire window
+            window.onmouseout = onMouseLeave; // When pointer leaves window
             canvas.onmouseup = onClickEnded;
         }
 
         // Initializing AppView
         this._view.initialize();
 
-        // Cubism SDKの初期化
+        // Initialize Cubism SDK
         this.initializeCubism();
 
         return true;
     }
 
     /**
-     * 解放する。
+     * Release resources.
      */
     public release(): void {
-        // 移除监听函数
+        // Remove event listeners
         window.ontouchstart = undefined;
         window.ontouchmove = undefined;
         window.ontouchend = undefined;
@@ -132,7 +132,7 @@ export class LAppDelegate {
         // Free up resources
         LAppLive2DManager.releaseInstance();
 
-        // Cubism SDKの解放
+        // Release Cubism SDK
         Csm_CubismFramework.dispose();
     }
 
@@ -147,10 +147,10 @@ export class LAppDelegate {
                 return;
             }
 
-            // 時間更新
+            // Update time
             LAppPal.updateTime();
 
-            // 画面の初期化
+            // Initialize screen
             gl.clearColor(0.0, 0.0, 0.0, 0.0);
 
             // Activate depth testing.
@@ -164,14 +164,14 @@ export class LAppDelegate {
 
             gl.clearDepth(1.0);
 
-            // 透過設定
+            // Transparency settings
             gl.enable(gl.BLEND);
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-            // 描画更新
+            // Rendering update
             this._view.render();
 
-            // 检查是否截图
+            // Check if screenshot is needed
             if (LAppDefine.captureCanvas) {
                 LAppDefine.setCaptureCanvas(false);
                 canvas.toBlob(window.downloadCap);
@@ -186,7 +186,7 @@ export class LAppDelegate {
      * Register the shader.
      */
     public createShader(): WebGLProgram {
-        // バーテックスシェーダーのコンパイル
+        // Compile vertex shader
         const vertexShaderId = gl.createShader(gl.VERTEX_SHADER);
 
         if (vertexShaderId == null) {

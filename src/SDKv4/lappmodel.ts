@@ -75,12 +75,12 @@ enum LoadStep {
 }
 
 /**
- * ユーザーが実際に使用するモデルの実装クラス<br>
- * モデル生成、機能コンポーネント生成、更新処理とレンダリングの呼び出しを行う。
+ * Model implementation class for actual user usage<br>
+ * Handles model creation, component generation, update processing, and rendering calls.
  */
 export class LAppModel extends CubismUserModel {
     /**
-     * model3.jsonが置かれたディレクトリとファイルパスからモデルを生成する
+     * Create a model from the directory and file path where model3.json is located
      * @param dir
      * @param fileName
      */

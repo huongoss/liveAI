@@ -57,8 +57,8 @@ export class LAppView {
     this._deviceToScreen.translateRelative(-width * 0.5, -height * 0.5);
 
     // Setting the display range
-    this._viewMatrix.setMaxScale(LAppDefine.ViewMaxScale); // 限界拡張率
-    this._viewMatrix.setMinScale(LAppDefine.ViewMinScale); // 限界縮小率
+    this._viewMatrix.setMaxScale(LAppDefine.ViewMaxScale); // Maximum scale limit
+    this._viewMatrix.setMinScale(LAppDefine.ViewMinScale); // Minimum scale limit
 
     // Maximum range that can be displayed
     this._viewMatrix.setMaxScreenRect(
@@ -70,7 +70,7 @@ export class LAppView {
   }
 
   /**
-   * 解放する
+   * Release resources
    */
   public release(): void {
     this._viewMatrix = null;
@@ -82,7 +82,7 @@ export class LAppView {
   }
 
   /**
-   * 描画する。
+   * Render the view.
    */
   public render(): void {
     gl.useProgram(this._programId);
@@ -157,11 +157,11 @@ export class LAppView {
       // Single tap
       const x: number = this._deviceToScreen.transformX(
         // this._touchManager.getX()
-        pointX // 原代码使用按下时的坐标，经常无法触发动作，改为使用弹起时的坐标
+        pointX // Original code uses pressed coordinates; changed to use release coordinates for better gesture triggering
       ); // Logical coordinates get the transformed coordinates.
       const y: number = this._deviceToScreen.transformY(
         // this._touchManager.getY()
-        pointY // 原代码使用按下时的坐标，经常无法触发动作，改为使用弹起时的坐标
+        pointY // Original code uses pressed coordinates; changed to use release coordinates for better gesture triggering
       ); // Logical coordinates get changed coordinates.
 
       live2DManager.onTap(x, y);
@@ -174,8 +174,8 @@ export class LAppView {
    * @param deviceX Device X coordinate
    */
   public transformViewX(deviceX: number): number {
-    const screenX: number = this._deviceToScreen.transformX(deviceX); // 論理座標変換した座標を取得。
-    return this._viewMatrix.invertTransformX(screenX); // 拡大、縮小、移動後の値。
+    const screenX: number = this._deviceToScreen.transformX(deviceX); // Get logical coordinate transformed position.
+    return this._viewMatrix.invertTransformX(screenX); // Value after scaling and translation.
   }
 
   /**
